@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqua Resolver — Campus Water Complaint Portal</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/">
+      <div class="brand-icon">💧</div>
+      <div>
+        <div class="brand-title">Aqua Resolver</div>
+        <span class="brand-sub">College Water Complaint Management System</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <span style="font-size: 0.85rem; color: #bae6fd;">Campus &amp; Hostel Water Support Portal</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="hero-grid">
+      <!-- Left: Overview + Quick Complaint Status Lookup -->
+      <section class="hero-banner">
+        <span class="hero-badge">🌊 Fast • Transparent • Trackable</span>
+        <h1>Report, Track &amp; Resolve Campus Water Issues</h1>
+        <p>
+          AquaResolver replaces verbal and paper complaints with one unified platform connecting
+          <strong>Students</strong>, <strong>Administrators</strong>, and <strong>Maintenance Staff</strong>
+          until every water problem is resolved with verified feedback.
+        </p>
+
+        <div class="flow-pills">
+          <div class="flow-pill">
+            <strong>1. Report with Unique ID</strong>
+            <span>Students log leakage, supply or water quality issues &amp; get ID (e.g. AR1025)</span>
+          </div>
+          <div class="flow-pill">
+            <strong>2. Assign to Right Staff</strong>
+            <span>Admin assigns complaints based on specialization &amp; availability</span>
+          </div>
+          <div class="flow-pill">
+            <strong>3. Live Status &amp; Follow-Up</strong>
+            <span>Staff updates progress &amp; replies directly to student follow-ups</span>
+          </div>
+          <div class="flow-pill">
+            <strong>4. Resolution &amp; Feedback</strong>
+            <span>Students verify the fix and submit a 1–5 star rating</span>
+          </div>
+        </div>
+
+        <div class="tracker-box">
+          <label for="quickTrackInput">🔍 Quick Complaint Status Lookup (Try: AR1021, AR1023, AR1025)</label>
+          <div class="tracker-row">
+            <input type="text" id="quickTrackInput" placeholder="Enter Complaint ID (e.g., AR1025)" />
+            <button type="button" id="quickTrackBtn" class="btn btn-primary">Track</button>
+          </div>
+          <div id="quickTrackResult" class="tracker-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- Right: Login & Student Registration Card -->
+      <section class="card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" id="showLoginTab">Sign In</button>
+          <button type="button" class="tab-btn" id="showRegisterTab">Student Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginRole">Select Role</label>
+            <select id="loginRole" required>
+              <option value="Student">Student</option>
+              <option value="Admin">Admin</option>
+              <option value="MaintenanceStaff">Maintenance Staff</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="loginIdentifier" id="identifierLabel">Email or Roll Number</label>
+            <input type="text" id="loginIdentifier" placeholder="e.g. aarav@student.edu or CS2024001" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.3rem;">
+            Sign In to Dashboard
+          </button>
+
+          <div class="demo-accounts">
+            <p>⚡ Quick Demo Credentials (1-Click Fill for Presentation):</p>
+            <div class="demo-btns">
+              <button type="button" class="btn btn-outline btn-sm" data-demo="student">Demo Student</button>
+              <button type="button" class="btn btn-outline btn-sm" data-demo="admin">Demo Admin</button>
+              <button type="button" class="btn btn-outline btn-sm" data-demo="staff">Demo Staff</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Student Registration Form -->
+        <form id="registerForm" class="hidden">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="regRoll">Roll Number</label>
+              <input type="text" id="regRoll" placeholder="e.g. CS2024099" required />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Phone Number</label>
+              <input type="text" id="regPhone" placeholder="e.g. 9876543210" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">College Email</label>
+            <input type="email" id="regEmail" placeholder="name@student.edu" required />
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password (min 6 characters)</label>
+            <input type="password" id="regPassword" placeholder="Create a password" minlength="6" required />
+          </div>
+
+          <button type="submit" class="btn btn-teal" style="width: 100%; margin-top: 0.3rem;">
+            Create Student Account
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/js/wallpaper.js"></script>
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

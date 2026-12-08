@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maintenance Staff Dashboard — Aqua Resolver</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/staff">
+      <div class="brand-icon">💧</div>
+      <div>
+        <div class="brand-title">Aqua Resolver</div>
+        <span class="brand-sub">Maintenance Staff Workspace</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <select id="myAvailability" style="width:auto;padding:0.35rem 0.65rem;font-size:0.82rem;">
+        <option value="Available">🟢 Available</option>
+        <option value="Busy">🟡 Busy</option>
+        <option value="Off Duty">🔴 Off Duty</option>
+      </select>
+
+      <div class="user-pill">
+        <span id="navUserName">Loading...</span>
+        <span class="role-chip" id="navUserRole">Staff</span>
+      </div>
+
+      <div class="notif-wrapper">
+        <button type="button" id="notifBellBtn" class="btn btn-ghost-light btn-sm">🔔 Alerts</button>
+        <span id="notifCount" class="notif-count hidden">0</span>
+        <div id="notifPanel" class="notif-panel">
+          <div class="notif-head">
+            <span>Notifications</span>
+            <button type="button" id="markAllReadBtn" class="btn btn-outline btn-sm">Mark all read</button>
+          </div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+
+      <button type="button" id="logoutBtn" class="btn btn-ghost-light btn-sm">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Assigned</div>
+        <div class="stat-value" id="staffTotal">0</div>
+      </div>
+      <div class="stat-card assigned">
+        <div class="stat-label">Awaiting Action</div>
+        <div class="stat-value" id="staffAssigned">0</div>
+      </div>
+      <div class="stat-card progress">
+        <div class="stat-label">In Progress</div>
+        <div class="stat-value" id="staffProgress">0</div>
+      </div>
+      <div class="stat-card resolved">
+        <div class="stat-label">Resolved</div>
+        <div class="stat-value" id="staffResolved">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Assigned Water Complaints</div>
+          <div class="card-subtitle" id="staffSpecLabel">Inspect location, update progress, respond to follow-ups, and resolve</div>
+        </div>
+        <div class="filter-bar">
+          <select id="staffStatusFilter">
+            <option value="All">All Assigned</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="staffComplaintList" class="complaint-list">
+        <div class="empty-state">Loading assigned complaints...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/wallpaper.js"></script>
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/staff.js"></script>
+</body>
+</html>
