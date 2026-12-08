@@ -172,3 +172,8 @@ async function loadNotifications() {
     console.error(err);
   }
 }
+function sayHi(who){
+  if(who=='drop'){
+    alert("Hi! Main Aqua hoon 💧 Pani ko waste mat karo!");
+  }
+}
