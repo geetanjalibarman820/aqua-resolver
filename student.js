@@ -227,6 +227,35 @@ async function submitFeedback(e) {
     showToast(err.message, "error");
   }
 }
+function getMyLocation() {
+  if (!navigator.geolocation) {
+    alert("Tumhara browser location support nahi karta");
+    return;
+  }
+
+  document.getElementById("location").value = "Location le rahe hain...";
+
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    let lat = pos.coords.latitude;
+    let lon = pos.coords.longitude;
+
+    // 1. Map update karo
+    document.getElementById("mapFrame").src = `https://maps.google.com/maps?q=${lat},${lon}&z=17&output=embed`;
+
+    // 2. Lat-Long se College / Block ka naam nikalo (Free)
+    try {
+      let res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+      let data = await res.json();
+      let place = data.display_name || `${lat}, ${lon}`;
+      document.getElementById("location").value = place;
+    } catch(e) {
+      document.getElementById("location").value = `${lat}, ${lon}`;
+    }
+  }, () => {
+    alert("Location allow karo - browser me Allow dabao");
+    document.getElementById("location").value = "";
+  });
+}
 
 function closeModal(id) {
   document.getElementById(id).classList.remove("open");
