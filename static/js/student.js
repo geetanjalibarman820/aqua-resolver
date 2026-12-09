@@ -350,6 +350,22 @@ async function loadMyComplaints() {
   } catch (e) {
     console.log("Failed to load complaints");
   }
+   if (!data.title) {
+  showMessage("Please enter a complaint title.", "error");
+  return;
+}
+if (!data.category) {
+  showMessage("Please select a category.", "error");
+  return;
+}
+if (!data.location) {
+  showMessage("Please select a location.", "error");
+  return;
+}
+if (!data.description) {
+  showMessage("Please enter a description.", "error");
+  return;
+}
 }
 
 // Page khulte hi list dikhao
