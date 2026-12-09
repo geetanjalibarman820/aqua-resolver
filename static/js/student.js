@@ -260,35 +260,97 @@ function getMyLocation() {
 function closeModal(id) {
   document.getElementById(id).classList.remove("open");
 }
+// Submit Complaint - Professional Version
 document.getElementById("complaintForm").addEventListener("submit", async function(e) {
   e.preventDefault();
-  alert("Submit dab gaya, ab save ho raha hai...");
 
-  let data = {
-    title: document.getElementById("title").value,
-    description: document.getElementById("description").value,
+  const submitBtn = e.target.querySelector("button[type='submit']");
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Submitting...";
+
+  const data = {
+    title: document.getElementById("title").value.trim(),
+    description: document.getElementById("description").value.trim(),
     category: document.getElementById("category").value,
-    location: document.getElementById("location").value
+    location: document.getElementById("location").value.trim()
   };
 
-  console.log("Bhej raha hu:", data);
+  // Validation
+  if (!data.title || !data.description || !data.location) {
+    showMessage("Please fill in all required fields.", "error");
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Submit Complaint";
+    return;
+  }
 
   try {
-    let res = await fetch("/api/complaints", {
+    const res = await fetch("/api/complaints", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data)
     });
 
-    console.log("Server ne bola:", res.status);
-
     if (res.ok) {
-      alert("Ho gaya! Complaint save ho gayi");
-      location.reload();
+      showMessage("Your complaint has been submitted successfully.", "success");
+      document.getElementById("complaintForm").reset();
+      loadMyComplaints(); // List turant refresh hogi
     } else {
-      alert("Server ne mana kar diya: " + res.status);
+      const err = await res.json().catch(() => ({}));
+      showMessage(err.message || "Unable to submit your complaint. Please try again.", "error");
     }
-  } catch(err) {
-    alert("Internet / Server error: " + err);
+  } catch (error) {
+    showMessage("Server is currently unavailable. Please try again later.", "error");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Submit Complaint";
   }
 });
+
+// Professional Message Box
+function showMessage(msg, type) {
+  let box = document.getElementById("messageBox");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "messageBox";
+    document.getElementById("complaintForm").prepend(box);
+  }
+  box.innerText = msg;
+  box.style.padding = "12px";
+  box.style.borderRadius = "8px";
+  box.style.marginBottom = "12px";
+  box.style.fontWeight = "500";
+  box.style.background = type === "success" ? "#e6f4ea" : "#fdecea";
+  box.style.color = type === "success" ? "#137333" : "#a50e0e";
+  box.style.border = type === "success" ? "1px solid #a8dab5" : "1px solid #f5c6cb";
+
+  setTimeout(() => { box.style.display = "none"; }, 5000);
+  box.style.display = "block";
+}
+
+// Load Saved Complaints
+async function loadMyComplaints() {
+  try {
+    const res = await fetch("/api/complaints");
+    const list = await res.json();
+    const container = document.getElementById("myComplaints");
+    if (!container) return;
+
+    if (!list || list.length === 0) {
+      container.innerHTML = "<p>No complaints submitted yet.</p>";
+      return;
+    }
+
+    container.innerHTML = list.map(c => `
+      <div style="border:1px solid #ddd; padding:12px; border-radius:8px; margin-bottom:10px;">
+        <strong>${c.title}</strong> - <span>${c.status || 'Pending'}</span>
+        <p>${c.description}</p>
+        <small>${c.category} | ${c.location} | ${c.created_at || ''}</small>
+      </div>
+    `).join("");
+  } catch (e) {
+    console.log("Failed to load complaints");
+  }
+}
+
+// Page khulte hi list dikhao
+document.addEventListener("DOMContentLoaded", loadMyComplaints);
