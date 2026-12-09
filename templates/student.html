@@ -197,3 +197,16 @@
   <script src="/static/js/student.js"></script>
 </body>
 </html>
+<form id="complaintForm">
+  <input id="title" placeholder="Title" required>
+  <textarea id="description" placeholder="Problem likho" required></textarea>
+  <select id="category" required>
+    <option>Plumbing</option>
+    <option>Electrical</option>
+    <option>Cleaning</option>
+  </select>
+  <input id="location" placeholder="Location" required>
+  <button type="submit">Submit Complaint</button>
+</form>
+
+<div id="myComplaints"></div>
