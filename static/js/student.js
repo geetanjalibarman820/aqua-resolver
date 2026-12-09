@@ -260,3 +260,35 @@ function getMyLocation() {
 function closeModal(id) {
   document.getElementById(id).classList.remove("open");
 }
+document.getElementById("complaintForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  alert("Submit dab gaya, ab save ho raha hai...");
+
+  let data = {
+    title: document.getElementById("title").value,
+    description: document.getElementById("description").value,
+    category: document.getElementById("category").value,
+    location: document.getElementById("location").value
+  };
+
+  console.log("Bhej raha hu:", data);
+
+  try {
+    let res = await fetch("/api/complaints", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(data)
+    });
+
+    console.log("Server ne bola:", res.status);
+
+    if (res.ok) {
+      alert("Ho gaya! Complaint save ho gayi");
+      location.reload();
+    } else {
+      alert("Server ne mana kar diya: " + res.status);
+    }
+  } catch(err) {
+    alert("Internet / Server error: " + err);
+  }
+});
