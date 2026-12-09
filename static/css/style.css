@@ -895,3 +895,8 @@ body {
 
 /* 3. Girl - Top Right */
 .girl { top:80px; right:20px; font-size:60px; animation-delay:0.5s; }
+input, select, textarea {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
+}
