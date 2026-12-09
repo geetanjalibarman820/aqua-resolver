@@ -75,21 +75,30 @@
 
 <button type="button" onclick="getMyLocation()" style="background:#0072ff; color:white; padding:10px; border:none; border-radius:10px; margin-top:8px; width:100%;">
   <label for="location" style="font-weight:600;">Location</label>
-<select id="location" required style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
-  <option value="" disabled selected>Select Location</option>
-  <option value="Main Building - Ground Floor">Main Building - Ground Floor</option>
-  <option value="Main Building - First Floor">Main Building - First Floor</option>
-  <option value="Main Building - Second Floor">Main Building - Second Floor</option>
-  <option value="Boys Hostel - Block A">Boys Hostel - Block A</option>
-  <option value="Boys Hostel - Block B">Boys Hostel - Block B</option>
-  <option value="Girls Hostel - Block A">Girls Hostel - Block A</option>
-  <option value="Girls Hostel - Block B">Girls Hostel - Block B</option>
-  <option value="Library">Library</option>
-  <option value="Cafeteria">Cafeteria</option>
-  <option value="Laboratory">Laboratory</option>
-  <option value="Sports Ground">Sports Ground</option>
-  <option value="Parking Area">Parking Area</option>
-  <option value="Other">Other</option>
+<input 
+  id="location" 
+  type="text" 
+  list="locationList"
+  placeholder="e.g. Boys Hostel - Block A" 
+  autocomplete="off"
+  required 
+  style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;"
+>
+
+<datalist id="locationList">
+  <option value="Main Building - Ground Floor"></option>
+  <option value="Main Building - First Floor"></option>
+  <option value="Main Building - Second Floor"></option>
+  <option value="Boys Hostel - Block A"></option>
+  <option value="Boys Hostel - Block B"></option>
+  <option value="Girls Hostel - Block A"></option>
+  <option value="Girls Hostel - Block B"></option>
+  <option value="Library"></option>
+  <option value="Cafeteria"></option>
+  <option value="Laboratory"></option>
+  <option value="Sports Ground"></option>
+  <option value="Parking Area"></option>
+</datalist>
 </select>
   
             </select>
